@@ -1,7 +1,6 @@
 import { ContentSection } from "@/components/content-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check } from "lucide-react";
 
 const tiers = [
   {
@@ -39,10 +38,13 @@ export function PricingSection() {
     >
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         {tiers.map((tier) => (
-          <Card key={tier.name} className={`flex flex-col h-full shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 bg-background/80 backdrop-blur-sm ${tier.featured ? 'border-primary ring-4 ring-primary/20' : 'border-primary/10'}`}>
+          <Card key={tier.name} className={`relative flex flex-col h-full shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 bg-card/60 overflow-hidden ${tier.featured ? 'border-primary ring-4 ring-primary/20' : 'border-primary/20'}`}>
+            {tier.featured && (
+                <div className="absolute top-0 right-0 py-1.5 px-4 bg-primary text-primary-foreground text-sm font-semibold rounded-bl-lg">Most Popular</div>
+            )}
             <CardHeader className="p-8">
-              <CardTitle className="text-2xl font-bold text-glow">{tier.name}</CardTitle>
-              <CardDescription className="text-base pt-2">{tier.description}</CardDescription>
+              <CardTitle className="text-3xl font-bold text-glow">{tier.name}</CardTitle>
+              <CardDescription className="text-base pt-2 h-16">{tier.description}</CardDescription>
               <div className="pt-6">
                 <span className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">{tier.price}</span>
                 {tier.name === 'Fintech Scale-Up' && <span className="text-muted-foreground"> /transaction</span>}
@@ -52,13 +54,13 @@ export function PricingSection() {
               <ul className="space-y-4">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex items-start">
-                    <Check className="text-accent w-5 h-5 mr-3 flex-shrink-0 mt-1" />
+                    <span className="text-accent w-5 h-5 mr-3 mt-1">✔</span>
                     <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </CardContent>
-            <CardFooter className="p-8">
+            <CardFooter className="p-8 mt-auto">
               <Button size="lg" className={`w-full ${tier.featured ? 'bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-primary/40' : 'bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg hover:shadow-accent/40'} transition-all duration-300 transform hover:scale-105`}>
                 {tier.cta}
               </Button>

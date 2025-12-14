@@ -1,7 +1,6 @@
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock } from "lucide-react";
 
 const events = [
   {
@@ -38,18 +37,18 @@ export function EventsSection() {
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {events.map((event, index) => (
-          <Card key={index} className="flex flex-col bg-background/70 backdrop-blur-sm border-primary/20 shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:-translate-y-2">
+          <Card key={index} className="flex flex-col bg-card/50 border-primary/20 shadow-xl hover:shadow-primary/40 transition-all duration-300 transform hover:-translate-y-2">
             <CardHeader>
-              <CardTitle className="text-glow">{event.title}</CardTitle>
-              <CardDescription className="text-primary">{event.location}</CardDescription>
+              <CardTitle className="text-glow text-2xl">{event.title}</CardTitle>
+              <CardDescription className="text-primary font-semibold pt-1">{event.location}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-4">
               <div className="flex items-center text-sm text-muted-foreground">
-                <Calendar className="w-4 h-4 mr-2 text-accent" />
+                <span className="w-4 h-4 mr-2 text-accent">🗓️</span>
                 <span>{event.date}</span>
               </div>
               <div className="flex items-center text-sm text-muted-foreground">
-                <Clock className="w-4 h-4 mr-2 text-accent" />
+                <span className="w-4 h-4 mr-2 text-accent">🕒</span>
                 <span>{event.time}</span>
               </div>
               <p className="pt-2 text-foreground/90">{event.description}</p>

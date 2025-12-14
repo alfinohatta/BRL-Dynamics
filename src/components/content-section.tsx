@@ -23,8 +23,20 @@ export function ContentSection({
       id={id}
       className={cn("container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative overflow-hidden", className)}
     >
-       <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-       <div className="absolute -z-10 left-1/2 top-0 h-32 w-full -translate-x-1/2 bg-gradient-to-b from-primary/10 to-transparent blur-3xl" />
+      {/* Enhanced background for texture and depth */}
+      <div className="absolute inset-0 -z-10 h-full w-full bg-background bg-[linear-gradient(to_right,hsl(var(--border)/0.2)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.2)_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+      <div 
+        className="absolute inset-0 -z-10"
+        style={{
+          backgroundImage: `
+            radial-gradient(circle at 15% 50%, hsl(var(--primary) / 0.1), transparent 40%),
+            radial-gradient(circle at 85% 50%, hsl(var(--accent) / 0.1), transparent 40%)
+          `,
+        }}
+      />
+      <div className="absolute -z-10 left-1/2 top-0 h-48 w-full -translate-x-1/2 bg-gradient-to-b from-primary/10 to-transparent blur-3xl" />
+      <div className="absolute -z-10 left-1/4 bottom-0 h-48 w-1/2 -translate-x-1/2 bg-gradient-to-t from-accent/5 to-transparent blur-3xl" />
+
 
       <div className="max-w-4xl mx-auto text-center mb-16">
         <h2 className={cn("text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl font-headline text-glow", titleClassName)}>

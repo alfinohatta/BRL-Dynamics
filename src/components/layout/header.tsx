@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/ui/logo";
@@ -22,7 +21,7 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+              className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground hover:text-glow"
             >
               {link.label}
             </a>
@@ -33,18 +32,18 @@ export default function Header() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
+                <span className="text-xl">☰</span>
                 <span className="sr-only">Open Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background p-0">
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center p-4 border-b">
                    <a href="#home" onClick={() => setIsOpen(false)}>
                     <Logo />
                    </a>
                    <Button variant="ghost" size="icon" onClick={() => setIsOpen(false)}>
-                     <X className="h-6 w-6" />
+                     <span className="text-xl">✕</span>
                    </Button>
                 </div>
                 <nav className="flex flex-col space-y-4 p-4">
@@ -53,7 +52,7 @@ export default function Header() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground"
+                      className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground hover:text-glow"
                     >
                       {link.label}
                     </a>
