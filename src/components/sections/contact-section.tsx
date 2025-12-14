@@ -1,4 +1,3 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -6,12 +5,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
-export async function ContactSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "Contact",
-    topicDetails:
-      "Write a friendly and encouraging message inviting users (fintechs, enterprises, developers) to get in touch to discuss partnerships, integrations, or to learn more about the platform.",
-  });
+export function ContactSection() {
+  const content = "We're excited to connect with fintechs, enterprises, and developers who are ready to build the future of finance. Whether you're interested in a partnership, an integration, or simply want to learn more about our platform, our team is ready to help. Reach out and let's start the conversation.";
 
   return (
     <ContentSection
@@ -21,7 +16,7 @@ export async function ContactSection() {
     >
       <div className="grid lg:grid-cols-2 gap-12">
         <div className="prose prose-lg text-foreground/90 max-w-none text-left">
-          <p>{contentResponse.content}</p>
+          <p>{content}</p>
         </div>
         <Card className="shadow-lg">
           <CardHeader>

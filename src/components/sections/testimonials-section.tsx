@@ -1,37 +1,26 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const testimonialsData = [
   {
     name: "Julia Santos",
     title: "CEO, Fintech PagVeloz",
-    avatarId: "avatar-julia"
+    testimonial: "The stability and compliance of BRLV have been game-changers for our cross-border payments. Integration was seamless, and the security is top-notch."
   },
   {
     name: "Marcos Lima",
     title: "Lead Developer, InovaCode",
-    avatarId: "avatar-marcos"
+    testimonial: "As a developer, the ease of integration and robust API documentation for BRLV made building our new DeFi application a breeze. Highly recommended for its reliability."
   },
   {
     name: "Carla Rossi",
     title: "CFO, Mercado Digital",
-    avatarId: "avatar-carla"
+    testimonial: "Using BRLV has significantly improved our treasury management. Its 1:1 peg with the Real and full backing provides the financial stability we need in the digital asset space."
   },
 ];
 
-export async function TestimonialsSection() {
-    const testimonialsContent = await Promise.all(
-        testimonialsData.map(() => 
-            generateSectionContent({
-                sectionName: "Testimonials",
-                topicDetails: "Generate a brief, positive testimonial about using BRLV for its stability, compliance, and ease of integration for cross-border payments or DeFi applications."
-            })
-        )
-    );
-
+export function TestimonialsSection() {
   return (
     <ContentSection
       id="testimonials"
@@ -39,17 +28,15 @@ export async function TestimonialsSection() {
       description="Hear from the innovators building on BRL Dynamics."
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {testimonialsData.map((testimonial, index) => {
-          const avatarImage = PlaceHolderImages.find(p => p.id === testimonial.avatarId);
+        {testimonialsData.map((testimonial) => {
           return (
             <Card key={testimonial.name} className="shadow-lg">
               <CardContent className="pt-6">
                 <blockquote className="border-l-4 border-primary pl-4 italic text-foreground/80">
-                  {testimonialsContent[index].content}
+                  {testimonial.testimonial}
                 </blockquote>
                 <div className="mt-4 flex items-center">
                   <Avatar>
-                    {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt={testimonial.name} data-ai-hint={avatarImage.imageHint} />}
                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="ml-4">

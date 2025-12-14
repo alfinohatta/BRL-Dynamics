@@ -1,23 +1,13 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { Button } from "@/components/ui/button";
-import ThreePlaceholder from "@/components/shared/three-placeholder";
 import { ArrowRight } from "lucide-react";
 
-export async function HomeSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "Home",
-    topicDetails:
-      "Create a powerful, concise headline and a sub-headline for the hero section. The message should convey innovation, security, and the bridge between traditional finance and blockchain for the Brazilian Real.",
-  });
-
-  const [headline, ...subHeadlineParts] = contentResponse.content.split('. ');
-  const subHeadline = subHeadlineParts.join('. ');
-
+export function HomeSection() {
+  const headline = "The New Financial Layer for Brazil";
+  const subHeadline = "BRL Dynamics provides a secure, regulated, and programmable platform for digital finance, built upon the BRLV stablecoin.";
 
   return (
     <section id="home" className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden">
-        <div className="absolute inset-0">
-            <ThreePlaceholder />
+        <div className="absolute inset-0 bg-secondary/20">
         </div>
         <div className="relative z-10 flex flex-col items-center justify-center h-full text-center p-4 bg-background/50 backdrop-blur-sm">
             <div className="max-w-4xl">

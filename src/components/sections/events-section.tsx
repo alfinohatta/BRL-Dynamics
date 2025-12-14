@@ -1,4 +1,3 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -28,18 +27,14 @@ const events = [
   },
 ];
 
-export async function EventsSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "Events",
-    topicDetails:
-      "Generate a brief introduction inviting users to meet the BRL Dynamics team at upcoming industry events, webinars, and workshops.",
-  });
+export function EventsSection() {
+  const content = "Connect with the BRL Dynamics team at upcoming industry events, webinars, and workshops. We're eager to share our insights and explore how our platform can benefit your projects. Stay tuned for opportunities to meet us and discuss the future of finance.";
 
   return (
     <ContentSection
       id="events"
       title="Upcoming Events"
-      description={contentResponse.content}
+      description={content}
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {events.map((event, index) => (

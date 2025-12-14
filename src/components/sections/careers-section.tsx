@@ -1,19 +1,9 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-export async function CareersSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "Careers",
-    topicDetails:
-      "Write an inspiring text about joining the BRL Dynamics team. Emphasize innovation, impact on the future of finance, and a collaborative work culture.",
-  });
-
-  const placeholderImage = PlaceHolderImages.find(p => p.id === "careers-team");
-
+export function CareersSection() {
+  const content = "Join a team of passionate innovators dedicated to building the future of finance. At BRL Dynamics, you'll have the opportunity to work on cutting-edge technology that has a real-world impact. We foster a collaborative and dynamic culture where your ideas can thrive. If you're driven to solve complex challenges and redefine the financial landscape, we want to hear from you.";
 
   return (
     <ContentSection
@@ -23,23 +13,14 @@ export async function CareersSection() {
     >
       <div className="grid lg:grid-cols-5 gap-12 items-center">
         <div className="lg:col-span-3 prose prose-lg text-foreground/90 max-w-none text-left">
-          <p>{contentResponse.content}</p>
+          <p>{content}</p>
           <Button size="lg" className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
             View Open Positions
             <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
-        <div className="lg:col-span-2 rounded-lg overflow-hidden border shadow-lg">
-          {placeholderImage && (
-            <Image
-              src={placeholderImage.imageUrl}
-              alt={placeholderImage.description}
-              width={600}
-              height={600}
-              className="object-cover w-full h-full aspect-square"
-              data-ai-hint={placeholderImage.imageHint}
-            />
-          )}
+        <div className="lg:col-span-2 rounded-lg overflow-hidden border shadow-lg aspect-square bg-secondary/30 flex items-center justify-center">
+          <span className="text-muted-foreground">Image Placeholder</span>
         </div>
       </div>
     </ContentSection>

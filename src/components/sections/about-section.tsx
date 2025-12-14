@@ -1,13 +1,7 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
-import ThreePlaceholder from "@/components/shared/three-placeholder";
 
-export async function AboutSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "About",
-    topicDetails:
-      "Explain what BRL Dynamics is, focusing on the regulated stablecoin BRLV, its collateralization with Brazilian government bonds, and its target audience (fintechs, enterprises, developers).",
-  });
+export function AboutSection() {
+  const content = "BRL Dynamics is at the forefront of financial innovation in Brazil, powered by the BRLV, a regulated stablecoin pegged 1:1 to the Brazilian Real. Our platform is built for fintechs, enterprises, and developers, providing a secure and transparent on-chain ecosystem. BRLV is fully collateralized by Brazilian government bonds, offering institutional-grade trust and compliance for the next generation of digital finance.";
 
   return (
     <ContentSection
@@ -17,10 +11,10 @@ export async function AboutSection() {
     >
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="prose prose-lg text-foreground/90 max-w-none text-left">
-          <p>{contentResponse.content}</p>
+          <p>{content}</p>
         </div>
-        <div className="rounded-lg overflow-hidden border shadow-lg aspect-square">
-          <ThreePlaceholder />
+        <div className="rounded-lg overflow-hidden border shadow-lg aspect-square bg-secondary/30 flex items-center justify-center">
+            <span className="text-muted-foreground">Image Placeholder</span>
         </div>
       </div>
     </ContentSection>

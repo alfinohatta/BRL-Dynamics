@@ -1,4 +1,3 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import {
   Accordion,
@@ -10,34 +9,27 @@ import {
 const faqs = [
   {
     question: "What is BRLV?",
-    topic: "Explain that BRLV is a regulated stablecoin pegged 1:1 to the Brazilian Real, fully backed by Brazilian government bonds."
+    answer: "BRLV is a regulated stablecoin pegged 1:1 to the Brazilian Real. It is fully backed by a portfolio of Brazilian government bonds, ensuring stability and trust."
   },
   {
     question: "Who can use the BRL platform?",
-    topic: "Describe the target audience: fintechs, enterprises, and developers looking for secure on-chain financial infrastructure."
+    answer: "Our platform is designed for a wide range of users, including fintechs, financial institutions, enterprises, and developers who need a secure and compliant infrastructure for on-chain finance."
   },
   {
     question: "Is BRLV compliant and audited?",
-    topic: "Confirm that BRLV offers institutional-grade transparency and compliance, including regular audits."
+    answer: "Yes, BRLV is built to offer institutional-grade transparency and compliance. We conduct regular audits to ensure the integrity of our reserves and operations."
   },
   {
     question: "What can I build with BRL Dynamics?",
-    topic: "List use cases like programmable payments, settlements, and creating tokenized asset operations."
+    answer: "The possibilities are vast. You can build solutions for programmable payments, automated settlements, create and manage tokenized assets, and integrate with DeFi protocols, all on a secure and regulated platform."
   },
   {
     question: "How is BRLV different from other stablecoins?",
-    topic: "Highlight the key differentiators: regulation, full collateralization with government bonds, and focus on the Brazilian market."
+    answer: "BRLV's key differentiators are its strong regulatory compliance, full collateralization with highly liquid Brazilian government bonds, and its specific focus on bridging the traditional and digital financial systems within the Brazilian market."
   },
 ];
 
-export async function FaqSection() {
-  const faqContents = await Promise.all(faqs.map(faq =>
-    generateSectionContent({
-      sectionName: "FAQ",
-      topicDetails: faq.topic,
-    })
-  ));
-
+export function FaqSection() {
   return (
     <ContentSection
       id="faq"
@@ -53,7 +45,7 @@ export async function FaqSection() {
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="text-base text-foreground/80">
-                {faqContents[index].content}
+                {faq.answer}
               </AccordionContent>
             </AccordionItem>
           ))}

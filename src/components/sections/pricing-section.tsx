@@ -1,4 +1,3 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,18 +28,14 @@ const tiers = [
   },
 ];
 
-export async function PricingSection() {
-  const contentResponse = await generateSectionContent({
-    sectionName: "Pricing",
-    topicDetails:
-      "Generate a brief introductory text for the pricing section. Emphasize transparency, scalability, and providing value for different types of users, from developers to large enterprises.",
-  });
-
+export function PricingSection() {
+  const content = "Our pricing is designed to be transparent and scalable, providing value for every type of user. Whether you are a solo developer experimenting with an idea or a large enterprise with high-volume needs, we have a plan that fits your goals. We focus on providing a clear path to grow with us.";
+  
   return (
     <ContentSection
       id="pricing"
       title="Transparent Pricing"
-      description={contentResponse.content}
+      description={content}
     >
       <div className="grid lg:grid-cols-3 gap-8 items-start">
         {tiers.map((tier) => (

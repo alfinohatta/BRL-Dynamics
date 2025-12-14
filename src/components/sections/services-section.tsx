@@ -1,4 +1,3 @@
-import { generateSectionContent } from "@/ai/flows/generate-section-content";
 import { ContentSection } from "@/components/content-section";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ShieldCheck, ArrowRightLeft, Code, Landmark } from "lucide-react";
@@ -7,35 +6,26 @@ const services = [
   {
     icon: ShieldCheck,
     title: "Regulated & Secure",
-    topic: "Detail the institutional-grade transparency, compliance, and full backing by Brazilian government bonds, ensuring trust and security.",
+    description: "Experience institutional-grade transparency and compliance. Our platform is fully backed by Brazilian government bonds, ensuring utmost trust and security for all your transactions.",
   },
   {
     icon: ArrowRightLeft,
     title: "Programmable Payments",
-    topic: "Explain how developers can build solutions with programmable payments and settlements, enabling automation and new business models.",
+    description: "Leverage our APIs to build innovative solutions with programmable payments and settlements, unlocking new automated business models and enhancing efficiency.",
   },
   {
     icon: Code,
     title: "Developer-Friendly API",
-    topic: "Describe the secure infrastructure and robust APIs designed for fintechs, enterprises, and developers to easily integrate BRLV.",
+    description: "Integrate BRLV effortlessly with our secure infrastructure and robust APIs, specifically designed for fintechs, enterprises, and developers to build on.",
   },
   {
     icon: Landmark,
     title: "Tokenized Assets",
-    topic: "Introduce the capability for tokenized asset operations, allowing for the creation and management of digital assets on-chain.",
+    description: "Step into the future of digital ownership. Our platform enables seamless tokenized asset operations, allowing you to create and manage digital assets on-chain with ease.",
   },
 ];
 
-export async function ServicesSection() {
-  const serviceContents = await Promise.all(
-    services.map((service) =>
-      generateSectionContent({
-        sectionName: "Services",
-        topicDetails: service.topic,
-      })
-    )
-  );
-
+export function ServicesSection() {
   return (
     <ContentSection
       id="services"
@@ -54,7 +44,7 @@ export async function ServicesSection() {
               </div>
               <CardTitle>{service.title}</CardTitle>
               <CardDescription className="pt-2 text-foreground/80">
-                {serviceContents[index].content}
+                {service.description}
               </CardDescription>
             </CardHeader>
           </Card>
