@@ -5,7 +5,7 @@ export function HomeSection() {
   const subHeadline = "BRL Dynamics presents a secure, regulated, and infinitely programmable reality for the digital economy, anchored by the BRLV stablecoin. Our institutional-grade infrastructure empowers developers and enterprises to construct the future of finance with absolute confidence, deep regulatory compliance, and unparalleled efficiency.";
 
   return (
-    <section id="home" className="relative w-full h-dvh overflow-hidden flex items-center justify-center">
+    <section id="home" className="relative w-full h-dvh overflow-hidden flex items-center justify-center p-4">
       {/* Background visual effects for 3D feel */}
       <div className="absolute inset-0 bg-background -z-20" />
       <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-accent/20 opacity-40 -z-10" />
@@ -21,7 +21,7 @@ export function HomeSection() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))] opacity-30"></div>
 
 
-      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center p-4 bg-background/50 backdrop-blur-sm rounded-3xl w-full max-w-7xl mx-auto">
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center max-w-7xl mx-auto">
         <div className="max-w-5xl">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl font-headline text-glow animate-in fade-in slide-in-from-bottom-8 duration-1000">
             {headline}

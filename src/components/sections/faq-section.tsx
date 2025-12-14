@@ -44,7 +44,7 @@ export function FaqSection() {
       <div className="max-w-4xl mx-auto">
         <Accordion type="single" collapsible className="w-full space-y-4">
           {faqs.map((faq, index) => (
-            <AccordionItem value={`item-${index}`} key={index} className="bg-background/80 backdrop-blur-sm border border-primary/20 rounded-lg shadow-lg px-4 transition-all hover:border-primary/50">
+            <AccordionItem value={`item-${index}`} key={index} className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-lg shadow-lg px-4 transition-all hover:border-primary/50">
               <AccordionTrigger className="text-left text-lg font-semibold hover:no-underline text-glow">
                 {faq.question}
               </AccordionTrigger>

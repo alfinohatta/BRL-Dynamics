@@ -14,11 +14,11 @@ export function ContactSection() {
       title="Interface With Our Team"
       description="Let's co-create the financial future. We are prepared to answer your queries and explore profound collaborative ventures."
     >
-      <div className="grid lg:grid-cols-2 gap-12">
+      <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div className="prose prose-xl text-foreground/90 max-w-none text-left leading-relaxed">
           <p>{content}</p>
         </div>
-        <Card className="shadow-2xl transition-shadow hover:shadow-primary/30 bg-background/80 backdrop-blur-sm border-primary/20">
+        <Card className="shadow-2xl transition-shadow hover:shadow-primary/30 bg-card/80 backdrop-blur-sm border-primary/20">
           <CardHeader>
             <CardTitle className="text-glow text-2xl">Initiate Transmission</CardTitle>
           </CardHeader>
