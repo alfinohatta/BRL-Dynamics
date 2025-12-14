@@ -1,6 +1,7 @@
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Calendar, Clock } from "lucide-react";
 
 const events = [
   {
@@ -44,11 +45,11 @@ export function EventsSection() {
             </CardHeader>
             <CardContent className="flex-grow space-y-4">
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-4 h-4 mr-2 text-accent">🗓️</span>
+                <Calendar className="w-4 h-4 mr-2 text-accent" />
                 <span>{event.date}</span>
               </div>
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-4 h-4 mr-2 text-accent">🕒</span>
+                <Clock className="w-4 h-4 mr-2 text-accent" />
                 <span>{event.time}</span>
               </div>
               <p className="pt-2 text-foreground/90">{event.description}</p>
