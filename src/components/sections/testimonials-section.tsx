@@ -6,17 +6,17 @@ const testimonialsData = [
   {
     name: "Julia Santos",
     title: "CEO, Fintech PagVeloz",
-    testimonial: "The stability and compliance of BRLV have been game-changers for our cross-border payments. Integration was seamless, and the security is top-notch."
+    testimonial: "The stability, low transaction costs, and deep compliance of BRLV have been absolute game-changers for our cross-border payment solutions. Integration was remarkably seamless, and the institutional-grade security is second to none."
   },
   {
     name: "Marcos Lima",
     title: "Lead Developer, InovaCode",
-    testimonial: "As a developer, the ease of integration and robust API documentation for BRLV made building our new DeFi application a breeze. Highly recommended for its reliability."
+    testimonial: "As a developer, the clarity of the documentation and the robustness of the BRLV API made building our new DeFi lending application a breeze. I highly recommend it for its unwavering reliability and superb developer experience."
   },
   {
     name: "Carla Rossi",
-    title: "CFO, Mercado Digital",
-    testimonial: "Using BRLV has significantly improved our treasury management. Its 1:1 peg with the Real and full backing provides the financial stability we need in the digital asset space."
+    title: "CFO, Mercado Digital Bank",
+    testimonial: "Using BRLV for our daily operations has significantly improved our treasury management efficiency and reduced counterparty risk. Its 1:1 peg with the Real and its full backing provides the financial stability we absolutely require in the digital asset space."
   },
 ];
 
@@ -24,8 +24,8 @@ export function TestimonialsSection() {
   return (
     <ContentSection
       id="testimonials"
-      title="What Our Users Say"
-      description="Hear from the innovators building on BRL Dynamics."
+      title="What Our Partners Are Saying"
+      description="Hear directly from the innovators and leaders building on the BRL Dynamics platform."
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {testimonialsData.map((testimonial) => {
@@ -33,7 +33,7 @@ export function TestimonialsSection() {
             <Card key={testimonial.name} className="shadow-lg">
               <CardContent className="pt-6">
                 <blockquote className="border-l-4 border-primary pl-4 italic text-foreground/80">
-                  {testimonial.testimonial}
+                  "{testimonial.testimonial}"
                 </blockquote>
                 <div className="mt-4 flex items-center">
                   <Avatar>

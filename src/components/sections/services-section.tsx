@@ -1,27 +1,26 @@
 import { ContentSection } from "@/components/content-section";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ShieldCheck, ArrowRightLeft, Code, Landmark } from "lucide-react";
 
 const services = [
   {
-    icon: ShieldCheck,
-    title: "Regulated & Secure",
-    description: "Experience institutional-grade transparency and compliance. Our platform is fully backed by Brazilian government bonds, ensuring utmost trust and security for all your transactions.",
+    icon: "🛡️",
+    title: "Regulated & Fully-Backed",
+    description: "Experience institutional-grade transparency and compliance. Our platform is fully collateralized by Brazilian government bonds, ensuring unparalleled trust and security for all your digital asset transactions.",
   },
   {
-    icon: ArrowRightLeft,
-    title: "Programmable Payments",
-    description: "Leverage our APIs to build innovative solutions with programmable payments and settlements, unlocking new automated business models and enhancing efficiency.",
+    icon: "⚙️",
+    title: "Programmable Transactions",
+    description: "Leverage our powerful APIs to build innovative financial solutions with programmable payments, conditional transfers, and automated settlements, unlocking new business models and enhancing operational efficiency.",
   },
   {
-    icon: Code,
-    title: "Developer-Friendly API",
-    description: "Integrate BRLV effortlessly with our secure infrastructure and robust APIs, specifically designed for fintechs, enterprises, and developers to build on.",
+    icon: "💻",
+    title: "Developer-Centric API",
+    description: "Integrate BRLV effortlessly with our secure and well-documented infrastructure. Our robust APIs are specifically designed for fintechs, enterprises, and developers to innovate and build with confidence and speed.",
   },
   {
-    icon: Landmark,
-    title: "Tokenized Assets",
-    description: "Step into the future of digital ownership. Our platform enables seamless tokenized asset operations, allowing you to create and manage digital assets on-chain with ease.",
+    icon: "🏛️",
+    title: "Asset Tokenization",
+    description: "Step into the future of digital ownership. Our platform enables seamless tokenization of real-world assets, allowing you to create, manage, and trade digital securities on-chain with full compliance and ease.",
   },
 ];
 
@@ -29,8 +28,8 @@ export function ServicesSection() {
   return (
     <ContentSection
       id="services"
-      title="Our Core Services"
-      description="Powering the next generation of finance with a robust and compliant infrastructure."
+      title="Our Core Financial Services"
+      description="Powering the next generation of finance with a robust, compliant, and developer-friendly infrastructure."
       className="bg-secondary/30"
     >
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -38,8 +37,8 @@ export function ServicesSection() {
           <Card key={service.title} className="text-center shadow-md hover:shadow-lg transition-shadow">
             <CardHeader>
               <div className="flex justify-center mb-4">
-                <div className="p-4 bg-primary/10 rounded-full">
-                  <service.icon className="h-8 w-8 text-primary" />
+                <div className="p-4 bg-primary/10 rounded-full text-3xl">
+                  {service.icon}
                 </div>
               </div>
               <CardTitle>{service.title}</CardTitle>

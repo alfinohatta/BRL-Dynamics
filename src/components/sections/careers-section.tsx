@@ -1,26 +1,24 @@
 import { ContentSection } from "@/components/content-section";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
 export function CareersSection() {
-  const content = "Join a team of passionate innovators dedicated to building the future of finance. At BRL Dynamics, you'll have the opportunity to work on cutting-edge technology that has a real-world impact. We foster a collaborative and dynamic culture where your ideas can thrive. If you're driven to solve complex challenges and redefine the financial landscape, we want to hear from you.";
+  const content = "Join a team of passionate innovators and visionary thinkers dedicated to building the future of finance. At BRL Dynamics, you'll have the unique opportunity to work on cutting-edge technology that has a tangible, real-world impact on Brazil's economic landscape. We foster a deeply collaborative and dynamic culture where your ideas can thrive and your contributions are valued. If you are driven to solve complex challenges, push the boundaries of what's possible, and redefine the financial industry, we want to hear from you. Explore our open roles and find your place with us.";
 
   return (
     <ContentSection
       id="careers"
-      title="Join Our Team"
-      description="Shape the future of digital finance in Brazil and beyond."
+      title="Build Your Career With Us"
+      description="Shape the future of digital finance in Brazil and beyond by joining our forward-thinking team."
     >
       <div className="grid lg:grid-cols-5 gap-12 items-center">
         <div className="lg:col-span-3 prose prose-lg text-foreground/90 max-w-none text-left">
           <p>{content}</p>
           <Button size="lg" className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
             View Open Positions
-            <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </div>
         <div className="lg:col-span-2 rounded-lg overflow-hidden border shadow-lg aspect-square bg-secondary/30 flex items-center justify-center">
-          <span className="text-muted-foreground">Image Placeholder</span>
+          <span className="text-muted-foreground">Careers Visual</span>
         </div>
       </div>
     </ContentSection>

@@ -1,8 +1,8 @@
 export const NAV_LINKS = [
     { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
+    { href: "#about", label: "About Us" },
     { href: "#services", label: "Services" },
-    { href: "#collections", label: "Collections" },
+    { href: "#collections", label: "Assets" },
     { href: "#pricing", label: "Pricing" },
     { href: "#testimonials", label: "Testimonials" },
     { href: "#partners", label: "Partners" },

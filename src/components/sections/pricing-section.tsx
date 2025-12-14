@@ -1,40 +1,39 @@
 import { ContentSection } from "@/components/content-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check } from "lucide-react";
 
 const tiers = [
   {
     name: "Developer",
     price: "Free",
-    description: "For individuals and startups exploring the platform.",
-    features: ["API Access", "Sandbox Environment", "Community Support", "Up to 1M BRLV transactions/mo"],
-    cta: "Start Building",
+    description: "For individuals and startups building and testing new ideas.",
+    features: ["Full API Access", "Sandbox Environment", "Discord Community Support", "Up to 1M BRLV transactions/mo", "Basic Analytics"],
+    cta: "Start Building for Free",
   },
   {
     name: "Enterprise",
     price: "Custom",
-    description: "For established businesses and financial institutions.",
-    features: ["Volume Discounts", "Dedicated Support", "SLA Guarantees", "On-chain Compliance Tools"],
-    cta: "Contact Sales",
+    description: "For established businesses and financial institutions with high-volume needs.",
+    features: ["Custom Volume Discounts", "Dedicated Support Manager", "Enterprise-grade SLA Guarantees", "Advanced On-chain Compliance Tools", "Bespoke Integrations"],
+    cta: "Contact Enterprise Sales",
     featured: true,
   },
   {
-    name: "Fintech",
+    name: "Fintech Scale-Up",
     price: "Usage-Based",
-    description: "For fintechs scaling their operations.",
-    features: ["Pay-as-you-go", "Integration Support", "Advanced Analytics", "Co-marketing Opportunities"],
-    cta: "Get Started",
+    description: "For growing fintechs scaling their products and operations.",
+    features: ["Competitive Pay-as-you-go Rates", "Dedicated Integration Support", "Advanced API Analytics", "Co-marketing Opportunities", "Early Access to New Features"],
+    cta: "Get Started Now",
   },
 ];
 
 export function PricingSection() {
-  const content = "Our pricing is designed to be transparent and scalable, providing value for every type of user. Whether you are a solo developer experimenting with an idea or a large enterprise with high-volume needs, we have a plan that fits your goals. We focus on providing a clear path to grow with us.";
+  const content = "Our pricing is architected for transparency and scalability, providing exceptional value for every type of user on our platform. Whether you are a solo developer experimenting with a groundbreaking idea or a large enterprise managing high-volume transactions, we have a plan that aligns with your strategic goals. We focus on providing a clear and cost-effective path to grow with us as your needs evolve.";
   
   return (
     <ContentSection
       id="pricing"
-      title="Transparent Pricing"
+      title="Flexible and Transparent Pricing"
       description={content}
     >
       <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -45,14 +44,14 @@ export function PricingSection() {
               <CardDescription>{tier.description}</CardDescription>
               <div className="pt-4">
                 <span className="text-4xl font-bold">{tier.price}</span>
-                {tier.name !== 'Enterprise' && <span className="text-muted-foreground">/mo</span>}
+                {tier.name === 'Fintech Scale-Up' && <span className="text-muted-foreground"> /transaction</span>}
               </div>
             </CardHeader>
             <CardContent className="flex-grow">
               <ul className="space-y-3">
                 {tier.features.map((feature) => (
                   <li key={feature} className="flex items-center">
-                    <Check className="h-5 w-5 text-accent mr-2 flex-shrink-0" />
+                    <span className="text-accent mr-2 flex-shrink-0">✓</span>
                     <span>{feature}</span>
                   </li>
                 ))}

@@ -1,9 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
 export function HomeSection() {
-  const headline = "The New Financial Layer for Brazil";
-  const subHeadline = "BRL Dynamics provides a secure, regulated, and programmable platform for digital finance, built upon the BRLV stablecoin.";
+  const headline = "The On-Chain Financial Infrastructure for Brazil";
+  const subHeadline = "BRL Dynamics delivers a secure, regulated, and highly programmable platform for the digital economy, anchored by the BRLV stablecoin. Build the future of finance with confidence.";
 
   return (
     <section id="home" className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden">
@@ -19,11 +18,11 @@ export function HomeSection() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    <a href="#services">Explore Services</a>
+                    <a href="#services">Explore Our Services</a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                     <a href="#contact">
-                        Contact Sales <ArrowRight className="ml-2 h-5 w-5" />
+                        Contact Enterprise Sales
                     </a>
                 </Button>
             </div>

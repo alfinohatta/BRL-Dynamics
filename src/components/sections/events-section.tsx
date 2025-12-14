@@ -1,39 +1,38 @@
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, Clock, MapPin } from "lucide-react";
 
 const events = [
   {
     title: "Web3 Summit Latam",
-    date: "Oct 28, 2024",
-    time: "9:00 AM - 5:00 PM",
-    location: "São Paulo, Brazil",
-    description: "Join us for a keynote on the future of stablecoins in Latin America.",
+    date: "October 28, 2024",
+    time: "9:00 AM - 5:00 PM (BRT)",
+    location: "São Paulo Expo, São Paulo, Brazil",
+    description: "Our CEO will deliver a keynote on the macroeconomic impact and future of regulated stablecoins in Latin America.",
   },
   {
     title: "DeFi Conference 2024",
-    date: "Nov 15, 2024",
-    time: "11:00 AM - 12:00 PM",
+    date: "November 15, 2024",
+    time: "11:00 AM - 12:00 PM (BRT)",
     location: "Virtual Event",
-    description: "A deep dive into programmable payments and settlements with BRLV.",
+    description: "A technical deep dive into building systems for programmable payments and atomic settlements using the BRLV infrastructure.",
   },
   {
-    title: "Fintech Forward",
-    date: "Dec 02, 2024",
-    time: "2:00 PM - 3:00 PM",
-    location: "Rio de Janeiro, Brazil",
-    description: "Workshop on integrating BRL Dynamics infrastructure into your enterprise.",
+    title: "Fintech Forward Brazil",
+    date: "December 02, 2024",
+    time: "2:00 PM - 3:00 PM (BRT)",
+    location: "Copacabana Palace, Rio de Janeiro, Brazil",
+    description: "Join our hands-on workshop on integrating BRL Dynamics' robust infrastructure into your enterprise systems for enhanced treasury management.",
   },
 ];
 
 export function EventsSection() {
-  const content = "Connect with the BRL Dynamics team at upcoming industry events, webinars, and workshops. We're eager to share our insights and explore how our platform can benefit your projects. Stay tuned for opportunities to meet us and discuss the future of finance.";
+  const content = "Connect with the BRL Dynamics leadership and engineering teams at upcoming industry events, exclusive webinars, and technical workshops. We are passionate about sharing our insights and exploring how our platform can revolutionize your projects. Stay informed about opportunities to meet us, network with peers, and discuss the evolving landscape of digital finance.";
 
   return (
     <ContentSection
       id="events"
-      title="Upcoming Events"
+      title="Our Upcoming Engagements"
       description={content}
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -41,25 +40,21 @@ export function EventsSection() {
           <Card key={index} className="flex flex-col shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader>
               <CardTitle>{event.title}</CardTitle>
-              <CardDescription>Join us at this exciting event.</CardDescription>
+              <CardDescription>{event.location}</CardDescription>
             </CardHeader>
             <CardContent className="flex-grow space-y-3">
               <div className="flex items-center text-sm text-muted-foreground">
-                <Calendar className="mr-2 h-4 w-4" />
+                <span className="w-5 h-5 mr-2 text-center">📅</span>
                 <span>{event.date}</span>
               </div>
               <div className="flex items-center text-sm text-muted-foreground">
-                <Clock className="mr-2 h-4 w-4" />
+                <span className="w-5 h-5 mr-2 text-center">⏰</span>
                 <span>{event.time}</span>
-              </div>
-              <div className="flex items-center text-sm text-muted-foreground">
-                <MapPin className="mr-2 h-4 w-4" />
-                <span>{event.location}</span>
               </div>
               <p className="pt-2 text-foreground/90">{event.description}</p>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">Register Now</Button>
+              <Button variant="outline" className="w-full">Request Invitation</Button>
             </CardFooter>
           </Card>
         ))}
