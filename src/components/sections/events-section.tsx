@@ -8,21 +8,21 @@ const events = [
     date: "October 28, 2024",
     time: "9:00 AM - 5:00 PM (BRT)",
     location: "São Paulo Expo, São Paulo, Brazil",
-    description: "Our CEO will deliver a keynote on the macroeconomic impact and future of regulated stablecoins in Latin America.",
+    description: "Our CEO, Sofia Oliveira, will deliver a keynote on the macroeconomic impact and future of regulated stablecoins in Latin America.",
   },
   {
-    title: "DeFi Conference 2024",
+    title: "DeFi Conference 2024 (Virtual)",
     date: "November 15, 2024",
     time: "11:00 AM - 12:00 PM (BRT)",
-    location: "Virtual Event",
-    description: "A technical deep dive into building systems for programmable payments and atomic settlements using the BRLV infrastructure.",
+    location: "Online",
+    description: "A technical deep dive into building systems for programmable payments and atomic settlements using the BRLV infrastructure, hosted by our Head of Engineering.",
   },
   {
     title: "Fintech Forward Brazil",
     date: "December 02, 2024",
     time: "2:00 PM - 3:00 PM (BRT)",
     location: "Copacabana Palace, Rio de Janeiro, Brazil",
-    description: "Join our hands-on workshop on integrating BRL Dynamics' robust infrastructure into your enterprise systems for enhanced treasury management.",
+    description: "Join our hands-on workshop on integrating BRL Dynamics' robust infrastructure into your enterprise systems for enhanced treasury and risk management.",
   },
 ];
 
@@ -44,11 +44,11 @@ export function EventsSection() {
             </CardHeader>
             <CardContent className="flex-grow space-y-3">
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-5 h-5 mr-2 text-center">📅</span>
+                <span className="w-5 h-5 mr-2 text-center font-mono">[D]</span>
                 <span>{event.date}</span>
               </div>
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-5 h-5 mr-2 text-center">⏰</span>
+                <span className="w-5 h-5 mr-2 text-center font-mono">[T]</span>
                 <span>{event.time}</span>
               </div>
               <p className="pt-2 text-foreground/90">{event.description}</p>

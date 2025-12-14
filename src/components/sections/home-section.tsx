@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 
 export function HomeSection() {
   const headline = "The On-Chain Financial Infrastructure for Brazil";
-  const subHeadline = "BRL Dynamics delivers a secure, regulated, and highly programmable platform for the digital economy, anchored by the BRLV stablecoin. Build the future of finance with confidence.";
+  const subHeadline = "BRL Dynamics delivers a secure, regulated, and highly programmable platform for the digital economy, anchored by the BRLV stablecoin. Our institutional-grade infrastructure empowers developers and enterprises to build the future of finance with unwavering confidence, regulatory compliance, and unparalleled efficiency.";
 
   return (
     <section id="home" className="relative w-full h-[calc(100dvh-4rem)] overflow-hidden">
