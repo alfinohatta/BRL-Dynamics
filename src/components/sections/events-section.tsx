@@ -1,6 +1,7 @@
 import { ContentSection } from "@/components/content-section";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Calendar, Clock } from "lucide-react";
 
 const events = [
   {
@@ -27,34 +28,34 @@ const events = [
 ];
 
 export function EventsSection() {
-  const content = "Connect with the BRL Dynamics leadership and engineering teams at upcoming industry events, exclusive webinars, and technical workshops. We are passionate about sharing our insights and exploring how our platform can revolutionize your projects. Stay informed about opportunities to meet us, network with peers, and discuss the evolving landscape of digital finance.";
+  const content = "Interface with the minds behind BRL Dynamics. We are materializing at key industry events, exclusive virtual seminars, and intensive technical workshops. These are opportunities to sync with our core team, absorb our insights, and discuss the hyper-evolution of digital finance. Stay connected to our event stream for your chance to meet us in this dimension.";
 
   return (
     <ContentSection
       id="events"
-      title="Our Upcoming Engagements"
+      title="Upcoming Interdimensional Engagements"
       description={content}
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {events.map((event, index) => (
-          <Card key={index} className="flex flex-col shadow-lg hover:shadow-xl transition-shadow">
+          <Card key={index} className="flex flex-col bg-background/70 backdrop-blur-sm border-primary/20 shadow-xl hover:shadow-primary/30 transition-all duration-300 transform hover:-translate-y-2">
             <CardHeader>
-              <CardTitle>{event.title}</CardTitle>
-              <CardDescription>{event.location}</CardDescription>
+              <CardTitle className="text-glow">{event.title}</CardTitle>
+              <CardDescription className="text-primary">{event.location}</CardDescription>
             </CardHeader>
-            <CardContent className="flex-grow space-y-3">
+            <CardContent className="flex-grow space-y-4">
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-5 h-5 mr-2 text-center font-mono">[D]</span>
+                <Calendar className="w-4 h-4 mr-2 text-accent" />
                 <span>{event.date}</span>
               </div>
               <div className="flex items-center text-sm text-muted-foreground">
-                <span className="w-5 h-5 mr-2 text-center font-mono">[T]</span>
+                <Clock className="w-4 h-4 mr-2 text-accent" />
                 <span>{event.time}</span>
               </div>
               <p className="pt-2 text-foreground/90">{event.description}</p>
             </CardContent>
             <CardFooter>
-              <Button variant="outline" className="w-full">Request Invitation</Button>
+              <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent hover:text-accent-foreground">Request Invite</Button>
             </CardFooter>
           </Card>
         ))}

@@ -23,23 +23,23 @@ export function TestimonialsSection() {
   return (
     <ContentSection
       id="testimonials"
-      title="What Our Partners Are Saying"
-      description="Hear directly from the innovators and leaders building on the BRL Dynamics platform."
+      title="Transmissions From Our Partners"
+      description="Direct accounts from the innovators and leaders materializing the future on the BRL Dynamics platform."
     >
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {testimonialsData.map((testimonial) => {
           return (
-            <Card key={testimonial.name} className="shadow-lg">
-              <CardContent className="pt-6">
-                <blockquote className="border-l-4 border-primary pl-4 italic text-foreground/80">
+            <Card key={testimonial.name} className="shadow-xl bg-background/70 backdrop-blur-sm border-primary/10 transition-all duration-300 hover:shadow-primary/20 hover:scale-105">
+              <CardContent className="pt-8">
+                <blockquote className="border-l-4 border-accent pl-6 text-lg italic text-foreground/80">
                   "{testimonial.testimonial}"
                 </blockquote>
-                <div className="mt-4 flex items-center">
-                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted">
+                <div className="mt-6 flex items-center">
+                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-primary-foreground font-bold text-xl shadow-md">
                     {testimonial.name.charAt(0)}
                   </div>
                   <div className="ml-4">
-                    <p className="font-semibold">{testimonial.name}</p>
+                    <p className="font-semibold text-lg">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.title}</p>
                   </div>
                 </div>
